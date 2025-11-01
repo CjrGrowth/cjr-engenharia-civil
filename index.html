@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CJR Engenharia Civil - Projetos, Reformas e MCMV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #2980b9;
+            --accent: #e67e22;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto;
+        }
+
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            margin-bottom: 20px;
+        }
+
+        .about-skills {
+            margin-top: 30px;
+        }
+
+        .skill {
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .projects {
+            background: var(--light);
+        }
+
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: none;
+            padding: 8px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-gallery-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .project-tag {
+            background: var(--light);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .mcvm-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .mcvm-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .step-number {
+            background: var(--secondary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .experience-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            text-align: right;
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            z-index: 1;
+            white-space: nowrap;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-date {
+            left: auto;
+            right: 50%;
+            transform: translateX(50%);
+        }
+
+        .contact {
+            background: var(--light);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form input, .contact-form textarea, .contact-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* Modal de Galeria */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            overflow: auto;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 1200px;
+            margin-top: 50px;
+        }
+
+        .modal-media {
+            width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .gallery-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .thumbnail:hover, .thumbnail.active {
+            opacity: 1;
+            border-color: var(--accent);
+        }
+
+        .gallery-nav {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .video-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 50px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .video-icon:hover {
+            background: rgba(0,0,0,0.9);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Novos estilos para o formulário */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-status {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .form-status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .form-status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 992px) {
+            .about-content, .mcvm-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-content {
+                width: 90%;
+            }
+            
+            .timeline-item:nth-child(odd) {
+                flex-direction: row;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content {
+                text-align: left;
+            }
+            
+            .experience-timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-date {
+                left: 20px;
+                transform: none;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-date {
+                left: 20px;
+                right: auto;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <img src="caminho/para/sua/logo.png" alt="CJR Engenharia Civil">
+                    CJR <span>Engenharia</span>
+                </a>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#mcvm">MCMV</a></li>
+                    <li><a href="#experiencia">Atuação</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Eng. Aparecido Rocha - CREA-BA 0523389400</h1>
+                <p>Especialista em projetos, reformas e financiamento MCMV. Transformo seu sonho em realidade, com eficiência e dentro do orçamento.</p>
+                <div class="hero-btns">
+                    <a href="#projetos" class="btn">Conheça Meus Projetos</a>
+                    <a href="#contato" class="btn btn-secondary">Solicitar Orçamento</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section">
+        <div class="container">
+            <h2 class="section-title">Excelência em Engenharia Civil</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Precisão Técnica e Compromisso com Resultados</h2>
+                    <p>Com sólida formação e expertise comprovada em projetos arquitetônicos, atuo com comprometimento total na entrega de soluções que unem inovação, segurança e viabilidade econômica.</p>
+                    <p>Minha abordagem combina domínio técnico avançado com ferramentas de ponta como AutoCAD, Revit e CypeCad, garantindo precisão milimétrica desde a concepção até a execução.</p>
+                    
+                    <div class="about-skills">
+                        <div class="skill">
+                            <div class="skill-name">
+                                <span>Projetos Residenciais e Corporativos</span>
+                                <span>98%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 98%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-name">
+                                <span>Consultoria em Financiamento MCMV</span>
+                                <span>97%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 97%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-name">
+                                <span>Gestão e Fiscalização de Obras</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <div class="skill-name">
+                                <span>Projetos Estruturais</span>
+                                <span>93%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 93%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3" alt="Engenheiro Civil">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="section projects">
+        <div class="container">
+            <h2 class="section-title">Projetos de Excelência</h2>
+            
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="residencial">Residencial</button>
+                <button class="filter-btn" data-filter="estrutural">Estrutural</button>
+                <button class="filter-btn" data-filter="arquitetonico">Arquitetônico</button>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card" data-category="residencial">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3" alt="Projeto Residencial Unifamiliar">
+                        <div class="project-gallery-indicator">
+                            <i class="fas fa-images"></i> 5
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Projeto Residencial Unifamiliar</h3>
+                        <p>Desenvolvimento completo de projeto executivo com plantas baixas, cortes, fachadas e cobertura, otimizado para conforto e funcionalidade.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">AutoCAD</span>
+                            <span class="project-tag">Residencial</span>
+                            <span class="project-tag">Projeto Executivo</span>
+                        </div>
+                        <button class="btn" style="margin-top: 15px; width: 100%;" onclick="openGallery('gallery1')">Ver Galeria Completa</button>
+                    </div>
+                </div>
+                
+                <div class="project-card" data-category="estrutural">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3" alt="Projeto Estrutural">
+                        <div class="project-gallery-indicator">
+                            <i class="fas fa-images"></i> 4
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Projeto Estrutural - Edifício 4 Pavimentos</h3>
+                        <p>Dimensionamento e detalhamento estrutural completo em concreto armado, garantindo segurança e eficiência construtiva.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">CypeCad</span>
+                            <span class="project-tag">Estrutural</span>
+                            <span class="project-tag">Concreto Armado</span>
+                        </div>
+                        <button class="btn" style="margin-top: 15px; width: 100%;" onclick="openGallery('gallery2')">Ver Galeria Completa</button>
+                    </div>
+                </div>
+                
+                <div class="project-card" data-category="arquitetonico">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3" alt="Projeto Arquitetônico">
+                        <div class="project-gallery-indicator">
+                            <i class="fas fa-images"></i> 6
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Projeto Arquitetônico - Edifício 7 Pavimentos</h3>
+                        <p>Concepção arquitetônica completa com modelagem 3D em BIM, integrando estética, funcionalidade e viabilidade técnica.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Revit</span>
+                            <span class="project-tag">BIM</span>
+                            <span class="project-tag">Arquitetônico</span>
+                        </div>
+                        <button class="btn" style="margin-top: 15px; width: 100%;" onclick="openGallery('gallery3')">Ver Galeria Completa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerias de Projetos (Modal) -->
+    <div id="galleryModal" class="modal">
+        <span class="close" onclick="closeGallery()">&times;</span>
+        <div class="modal-content">
+            <div class="gallery-nav">
+                <button class="nav-btn" onclick="changeMedia(-1)">&#10094;</button>
+                <button class="nav-btn" onclick="changeMedia(1)">&#10095;</button>
+            </div>
+            <div id="modalMediaContainer">
+                <!-- Conteúdo da mídia será inserido aqui via JavaScript -->
+            </div>
+            <div class="gallery-thumbnails" id="thumbnailsContainer">
+                <!-- Miniaturas serão inseridas aqui via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <section id="mcvm" class="section">
+        <div class="container">
+            <h2 class="section-title">Especialista em Financiamento MCMV</h2>
+            
+            <div class="mcvm-content">
+                <div>
+                    <h3>Solução Completa para Sua Casa Própria</h3>
+                    <p>Domínio total do processo de financiamento Minha Casa Minha Vida. Ofereço assessoria especializada que simplifica e agiliza cada etapa, maximizando suas chances de aprovação.</p>
+                    
+                    <div class="mcvm-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>Análise Estratégica</h4>
+                                <p>Avaliação detalhada da documentação e definição da melhor estratégia de enquadramento no programa.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>Projetos sob Medida</h4>
+                                <p>Desenvolvimento de projetos técnicos que atendem rigorosamente às exigências do MCMV.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>Gestão do Processo</h4>
+                                <p>Coordenação completa junto à Caixa Econômica Federal e órgãos municipais.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h4>Acompanhamento Integral</h4>
+                                <p>Monitoramento até a liberação dos recursos e início da obra.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3" alt="MCMV" style="width: 100%; border-radius: 8px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="section">
+        <div class="container">
+            <h2 class="section-title">Atuação Profissional</h2>
+            
+            <div class="experience-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Gestão de Obras Residenciais</h3>
+                        <p><strong>Vitória da Conquista - BA</strong></p>
+                        <p>Coordenação de equipes, controle de qualidade, medição de produtividade e gerenciamento de prazos em obras de médio/alto padrão.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Gestão de Obra</span>
+                            <span class="project-tag">Controle de Qualidade</span>
+                            <span class="project-tag">Medição</span>
+                        </div>
+                    </div>
+                    <div class="timeline-date">2023-2024</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Fiscalização de Obras Corporativas</h3>
+                        <p><strong>São Paulo - SP</strong></p>
+                        <p>Supervisão técnica de obras de médio e grande porte, garantindo conformidade com projetos e normas técnicas.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Fiscalização</span>
+                            <span class="project-tag">Normas Técnicas</span>
+                            <span class="project-tag">Qualidade</span>
+                        </div>
+                    </div>
+                    <div class="timeline-date">2023</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Gestão de Processos Construtivos</h3>
+                        <p><strong>São Paulo - SP</strong></p>
+                        <p>Otimização de processos, controle documental e gestão de suprimentos para maximização da eficiência operacional.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Processos</span>
+                            <span class="project-tag">Otimização</span>
+                            <span class="project-tag">Gestão</span>
+                        </div>
+                    </div>
+                    <div class="timeline-date">2022</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section contact">
+        <div class="container">
+            <h2 class="section-title">Vamos Transformar Sua Ideia em Realidade</h2>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Atendimento</h3>
+                            <p>Vitória da Conquista - BA e Região</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Consultoria Imediata</h3>
+                            <p>(77) 98135-6856</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Propostas e Orçamentos</h3>
+                            <p>aparecidofilho10@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div>
+                            <h3>Registro Profissional</h3>
+                            <p>CREA-BA 0523389400</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <h3>Acompanhe Meu Trabalho</h3>
+                            <p>@cjrengcivil</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <div id="form-status" class="form-status"></div>
+                    
+                    <form id="form-contato">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo *</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone">Telefone/WhatsApp *</label>
+                            <input type="tel" id="telefone" name="telefone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tipo-projeto">Tipo de Projeto *</label>
+                            <select id="tipo-projeto" name="tipo-projeto" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="residencial">Projeto Residencial</option>
+                                <option value="comercial">Projeto Comercial</option>
+                                <option value="reforma">Reforma</option>
+                                <option value="mcvm">Financiamento MCMV</option>
+                                <option value="estrutural">Projeto Estrutural</option>
+                                <option value="laudo">Laudo/Perícia</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="orcamento">Orçamento Previsto</label>
+                            <select id="orcamento" name="orcamento">
+                                <option value="">Selecione uma faixa</option>
+                                <option value="ate-50k">Até R$ 50.000</option>
+                                <option value="50k-100k">R$ 50.000 - R$ 100.000</option>
+                                <option value="100k-200k">R$ 100.000 - R$ 200.000</option>
+                                <option value="200k-500k">R$ 200.000 - R$ 500.000</option>
+                                <option value="acima-500k">Acima de R$ 500.000</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensagem">Descreva sua necessidade *</label>
+                            <textarea id="mensagem" name="mensagem" placeholder="Ex: Preciso de um projeto para uma casa de 2 quartos, sala, cozinha..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="submit-btn">
+                            <span id="btn-text">Solicitar Proposta</span>
+                            <span id="btn-loading" class="loading" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="caminho/para/sua/logo_branca.png" alt="CJR Engenharia Civil">
+                        CJR <span>Engenharia</span>
+                    </div>
+                    <p>Excelência técnica e compromisso com resultados. Projetos que unem inovação, segurança e viabilidade econômica.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Áreas de Atuação</h3>
+                    <ul>
+                        <li><a href="#projetos">Projetos Residenciais</a></li>
+                        <li><a href="#projetos">Projetos Corporativos</a></li>
+                        <li><a href="#mcvm">Consultoria MCMV</a></li>
+                        <li><a href="#experiencia">Gestão de Obras</a></li>
+                        <li><a href="#contato">Laudos e Perícias</a></li>
+                        <li><a href="#contato">Orçamentos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contato Profissional</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Vitória da Conquista, BA</p>
+                    <p><i class="fas fa-phone"></i> (77) 98135-6856</p>
+                    <p><i class="fas fa-envelope"></i> aparecidofilho10@gmail.com</p>
+                    <p><i class="fas fa-id-card"></i> CREA-BA 0523389400</p>
+                    <p><i class="fab fa-instagram"></i> @cjrengcivil</p>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://instagram.com/cjrengcivil" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/5577981356856" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:aparecidofilho10@gmail.com"><i class="far fa-envelope"></i></a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 CJR Engenharia Civil. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados das galerias (substitua com suas próprias imagens/vídeos)
+        const galleries = {
+            gallery1: {
+                title: "Projeto Residencial Unifamiliar",
+                media: [
+                    { type: "image", src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3", alt: "Exterior da residência" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3", alt: "Sala de estar" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3", alt: "Cozinha integrada" },
+                    { type: "video", src: "https://player.vimeo.com/video/76979871", alt: "Tour virtual" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3", alt: "Quarto principal" }
+                ]
+            },
+            gallery2: {
+                title: "Projeto Estrutural - Edifício 4 Pavimentos",
+                media: [
+                    { type: "image", src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3", alt: "Estrutura principal" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3", alt: "Detalhes estruturais" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3", alt: "Fundações" },
+                    { type: "video", src: "https://player.vimeo.com/video/76979871", alt: "Processo construtivo" }
+                ]
+            },
+            gallery3: {
+                title: "Projeto Arquitetônico - Edifício 7 Pavimentos",
+                media: [
+                    { type: "image", src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3", alt: "Vista frontal" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3", alt: "Perspectiva 3D" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3", alt: "Planta baixa" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3", alt: "Detalhes de fachada" },
+                    { type: "video", src: "https://player.vimeo.com/video/76979871", alt: "Animação 3D" },
+                    { type: "image", src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3", alt: "Interiores" }
+                ]
+            }
+        };
+
+        let currentGallery = null;
+        let currentMediaIndex = 0;
+
+        // Função para abrir a galeria
+        function openGallery(galleryId) {
+            currentGallery = galleries[galleryId];
+            currentMediaIndex = 0;
+            updateGalleryModal();
+            document.getElementById('galleryModal').style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Impede rolagem da página
+        }
+
+        // Função para fechar a galeria
+        function closeGallery() {
+            document.getElementById('galleryModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restaura rolagem da página
+        }
+
+        // Função para navegar entre as mídias
+        function changeMedia(direction) {
+            currentMediaIndex += direction;
+            
+            if (currentMediaIndex < 0) {
+                currentMediaIndex = currentGallery.media.length - 1;
+            } else if (currentMediaIndex >= currentGallery.media.length) {
+                currentMediaIndex = 0;
+            }
+            
+            updateGalleryModal();
+        }
+
+        // Função para atualizar o conteúdo da galeria
+        function updateGalleryModal() {
+            const mediaContainer = document.getElementById('modalMediaContainer');
+            const thumbnailsContainer = document.getElementById('thumbnailsContainer');
+            
+            // Limpa o conteúdo anterior
+            mediaContainer.innerHTML = '';
+            thumbnailsContainer.innerHTML = '';
+            
+            // Adiciona a mídia atual
+            const currentMedia = currentGallery.media[currentMediaIndex];
+            
+            if (currentMedia.type === 'image') {
+                mediaContainer.innerHTML = `<img class="modal-media" src="${currentMedia.src}" alt="${currentMedia.alt}">`;
+            } else if (currentMedia.type === 'video') {
+                mediaContainer.innerHTML = `
+                    <div style="position: relative;">
+                        <iframe class="modal-media" src="${currentMedia.src}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    </div>
+                `;
+            }
+            
+            // Adiciona as miniaturas
+            currentGallery.media.forEach((media, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = media.type === 'image' ? media.src : 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3';
+                thumbnail.alt = media.alt;
+                thumbnail.className = `thumbnail ${index === currentMediaIndex ? 'active' : ''}`;
+                thumbnail.onclick = () => {
+                    currentMediaIndex = index;
+                    updateGalleryModal();
+                };
+                thumbnailsContainer.appendChild(thumbnail);
+            });
+        }
+
+        // Fechar a galeria ao clicar fora do conteúdo
+        window.onclick = function(event) {
+            const modal = document.getElementById('galleryModal');
+            if (event.target === modal) {
+                closeGallery();
+            }
+        }
+
+        // Menu mobile
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Filtros de projetos
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const projects = document.querySelectorAll('.project-card');
+                
+                projects.forEach(project => {
+                    if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                        project.style.display = 'block';
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // FORMULÁRIO - OPÇÃO 1: Google Sheets (Recomendado)
+        document.getElementById('form-contato').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnLoading = document.getElementById('btn-loading');
+            const formStatus = document.getElementById('form-status');
+            
+            // Mostrar loading
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline-block';
+            submitBtn.disabled = true;
+            
+            // Coletar dados do formulário
+            const formData = new FormData(this);
+            const data = {
+                nome: formData.get('nome'),
+                email: formData.get('email'),
+                telefone: formData.get('telefone'),
+                projeto: formData.get('tipo-projeto'),
+                orcamento: formData.get('orcamento'),
+                mensagem: formData.get('mensagem'),
+                data: new Date().toLocaleString('pt-BR'),
+                origem: 'Site CJR Engenharia'
+            };
+            
+            // ENVIO PARA GOOGLE SHEETS (Método mais fácil)
+            enviarParaGoogleSheets(data)
+                .then(() => {
+                    // Sucesso
+                    formStatus.className = 'form-status success';
+                    formStatus.innerHTML = '<i class="fas fa-check-circle"></i> Proposta solicitada com sucesso! Entrarei em contato em até 24 horas.';
+                    formStatus.style.display = 'block';
+                    
+                    // Limpar formulário
+                    this.reset();
+                })
+                .catch((error) => {
+                    // Erro - tentar enviar por e-mail como fallback
+                    console.error('Erro Google Sheets:', error);
+                    enviarPropostaPorEmail(data);
+                })
+                .finally(() => {
+                    // Restaurar botão
+                    btnText.style.display = 'inline-block';
+                    btnLoading.style.display = 'none';
+                    submitBtn.disabled = false;
+                });
+        });
+
+        // Função para enviar para Google Sheets
+        async function enviarParaGoogleSheets(data) {
+            // URL do Google Apps Script (você precisa criar isso - instruções abaixo)
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbyCnO4QgjONT98W0gllqkFYa0k1Jxu14NX_WHBgNiFm3HSC-rxwb2zVUPa9efxsWOF0/exec';
+            
+            const response = await fetch(scriptURL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            if (!response.ok) {
+                throw new Error('Erro ao enviar dados');
+            }
+            
+            return response.json();
+        }
+
+        // OPÇÃO 2: Envio por E-mail (Fallback)
+        function enviarPropostaPorEmail(data) {
+            const formStatus = document.getElementById('form-status');
+            
+            // Criar link de e-mail
+            const assunto = `Nova Proposta - ${data.nome}`;
+            const corpo = `
+Nome: ${data.nome}
+E-mail: ${data.email}
+Telefone: ${data.telefone}
+Tipo de Projeto: ${data.projeto}
+Orçamento Previsto: ${data.orcamento}
+Mensagem: ${data.mensagem}
+Data: ${data.data}
+            `.trim();
+            
+            const mailtoLink = `mailto:aparecidofilho10@gmail.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+            
+            // Tentar abrir cliente de e-mail
+            window.location.href = mailtoLink;
+            
+            formStatus.className = 'form-status success';
+            formStatus.innerHTML = `
+                <i class="fas fa-check-circle"></i> 
+                Proposta enviada! Se seu e-mail não abriu automaticamente, envie para: aparecidofilho10@gmail.com
+                <br><br>
+                <strong>Dados da proposta:</strong><br>
+                Nome: ${data.nome}<br>
+                Telefone: ${data.telefone}<br>
+                Projeto: ${data.projeto}
+            `;
+            formStatus.style.display = 'block';
+        }
+
+        // OPÇÃO 3: WhatsApp (Alternativa adicional)
+        function enviarPropostaWhatsApp(data) {
+            const mensagem = `Olá Eng. Aparecido! Gostaria de solicitar uma proposta:
+            
+Nome: ${data.nome}
+Projeto: ${data.projeto}
+Orçamento: ${data.orcamento}
+Detalhes: ${data.mensagem}
+
+Telefone: ${data.telefone}
+E-mail: ${data.email}`;
+
+            const urlWhatsApp = `https://wa.me/5577981356856?text=${encodeURIComponent(mensagem)}`;
+            window.open(urlWhatsApp, '_blank');
+        }
+        
+        // Navegação suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
